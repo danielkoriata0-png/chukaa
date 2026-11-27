@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chuka Crest Hostel — 8-Room Resident &amp; Management Portal</title>
+  <style>
+    :root, :root:not([data-theme="dark"]) {
+      --bg: #f1f5f2;
+      --bg2: #ffffff;
+      --card: #ffffff;
+      --line: #e2e8e4;
+      --tx: #1b2b22;
+      --mut: #6b7a72;
+      --a: #00a84f;
+      --b: #e8a100;
+      --r: #d93636;
+      --ok: #00a84f;
+      --g: linear-gradient(135deg, #00b85a, #007a3a);
+      box-sizing: border-box;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0e1612;
+        --bg2: #17211b;
+        --card: #1a2620;
+        --line: #2a3a31;
+        --tx: #eaf3ee;
+        --mut: #93a59b;
+        --a: #2fd47a;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e1612;
+      --bg2: #17211b;
+      --card: #1a2620;
+      --line: #2a3a31;
+      --tx: #eaf3ee;
+      --mut: #93a59b;
+      --a: #2fd47a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--line);
+      color: var(--tx);
+      font: 500 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+    #app {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      padding: 16px 16px 105px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, .12);
+    }
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+    .top {
+      background: var(--g);
+      color: #fff;
+      margin: -16px -16px 0;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 58px;
+      border-radius: 0 0 28px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+    .brand span { color: #d6ffe6; }
+    .top .mut { color: rgba(255, 255, 255, .88); }
+
+    #view { margin-top: -38px; }
+    .v { animation: vin .35s both; }
+    @keyframes vin { from { opacity: 0; transform: translateY(12px); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+      margin-bottom: 14px;
+    }
+    .grid { display: grid; gap: 12px; }
+    .g2 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--tx);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font: 700 14px inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.p { background: var(--g); color: #fff; border: 0; }
+    .btn.wa { background: #25d366; color: #05260f; border: 0; }
+    .btn.b { background: var(--b); color: #1b1400; border: 0; }
+    .btn.r { color: var(--r); border-color: rgba(217, 54, 54, .35); }
+    .btn.s { padding: 6px 12px; font-size: 12px; }
+    .top .btn.s { background: rgba(255, 255, 255, .2); color: #fff; border: 0; }
+    .btn.full { width: 100%; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tabs .btn { flex: 1; }
+    .tabs .on { background: var(--g); color: #fff; border: 0; }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .paid { background: rgba(0, 168, 79, .15); color: var(--ok); }
+    .part { background: rgba(232, 161, 0, .18); color: var(--b); }
+    .late { background: rgba(217, 54, 54, .16); color: var(--r); }
+    .due { background: rgba(0, 168, 79, .12); color: var(--a); }
+
+    .big { font: 800 32px/1.1 inherit; color: var(--a); }
+    .big small { font-size: 13px; color: var(--mut); font-weight: 600; }
+    .mut { color: var(--mut); }
+    .sm { font-size: 13px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .sp { justify-content: space-between; }
+
+    .ringw { position: relative; width: 150px; height: 150px; margin: 6px auto; }
+    .ringw svg { transform: rotate(-90deg); }
+    .ringw .c {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+
+    .donut {
+      width: 120px; height: 120px; border-radius: 50%; margin: auto;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .donut b {
+      width: 82px; height: 82px; border-radius: 50%;
+      background: var(--card); display: flex; align-items: center;
+      justify-content: center; font: 800 20px inherit;
+    }
+
+    .prog-track {
+      width: 100%; height: 8px; background: var(--line);
+      border-radius: 999px; overflow: hidden; margin-top: 6px;
+    }
+    .prog-fill {
+      height: 100%; background: var(--g); border-radius: 999px;
+      transition: width .5s ease;
+    }
+
+    .cm {
+      border-left: 3px solid var(--a);
+      padding: 8px 12px;
+      margin: 8px 0;
+      background: var(--bg);
+      border-radius: 0 12px 12px 0;
+    }
+    .cm.ext { border-left-color: var(--b); }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--tx);
+      font: 500 15px inherit;
+      margin: 4px 0 12px;
+    }
+    label { font-weight: 700; font-size: 13px; color: var(--mut); }
+
+    .wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    th { color: var(--mut); font-size: 12px; }
+
+    nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      max-width: 680px;
+      margin: 0 auto;
+      z-index: 10;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      border-radius: 22px 22px 0 0;
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, .08);
+    }
+    nav button {
+      flex: 1; border: 0; background: transparent; border-radius: 12px;
+      font: 700 11px inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 2px; color: var(--mut); cursor: pointer;
+    }
+    nav button i { font-style: normal; font-size: 20px; transition: transform .25s; }
+    nav button.on { color: var(--a); }
+    nav button.on i { transform: scale(1.2) translateY(-2px); }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(5, 15, 10, .65);
+      z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal .card { max-width: 440px; width: 100%; background: var(--bg2); margin: 0; }
+    .toast {
+      position: fixed; left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      background: var(--a); color: #fff;
+      padding: 10px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 13px; z-index: 30;
+      box-shadow: 0 4px 14px rgba(0,0,0,.2);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div>
+        <div class="brand">CHUKA CREST <span>HOSTEL</span></div>
+        <div class="sm mut" id="subtitle">8-Room Resident &amp; Management Portal</div>
+      </div>
+      <div class="row">
+        <button class="btn s" onclick="toggleTheme()" id="themeBtn">🌙</button>
+        <button class="btn s" onclick="logout()" id="logoutBtn" style="display:none">Exit</button>
+      </div>
+    </header>
+
+    <main id="view"></main>
+    <nav id="nav" style="display:none"></nav>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+
+  <script>
+    // ==========================================
+    // HOSTEL CONFIGURATION (EDITABLE)
+    // ==========================================
+    const HOSTEL_NAME = "Chuka Crest Hostel";
+    const MONTHLY_RENT = 5000; // KES 5,000 per room
+    const TOTAL_ROOMS = 8;
+    const ADMIN_PIN = "1234"; // Default Manager & Caretaker PIN
+    const MANAGER_PHONE = "254700000000"; // Manager WhatsApp (2547XXXXXXXX)
+    const CARETAKER_PHONE = "254711111111"; // Caretaker WhatsApp (2547XXXXXXXX)
+    const STORAGE_KEY = "chuka_crest_portal_v1";
+
+    function defaultState() {
+      const rooms = [];
+      for (let i = 1; i <= TOTAL_ROOMS; i++) {
+        rooms.push({
+          room: i,
+          tenant: i === 1 ? "Kevin Mutua" : i === 2 ? "Mercy Karimi" : "",
+          phone: i === 1 ? "0712345678" : i === 2 ? "0723456789" : "",
+          paid: i === 1 ? 5000 : i === 2 ? 3000 : 0,
+          extensionDays: 0,
+          lastUpdated: new Date().toISOString().slice(0, 10)
+        });
+      }
+      return {
+        month: new Date().toLocaleString("en-KE", { month: "long", year: "numeric" }),
+        rooms,
+        tickets: [
+          {
+            id: "T-101",
+            room: 2,
+            tenant: "Mercy Karimi",
+            phone: "0723456789",
+            type: "Rent Extension",
+            subject: "Requesting +5 extra days for balance",
+            details: "Will clear the remaining KES 2,000 by the 10th.",
+            daysRequested: 5,
+            status: "Pending",
+            createdAt: new Date().toISOString().slice(0, 10)
+          }
+        ],
+        rules: [
+          "Monthly rent is KES 5,000 per room, payable on or before the 5th of every month.",
+          "Main gate opens at 5:30 AM and closes at 10:30 PM. Notify the Caretaker in advance for late entry.",
+          "Visitors are welcome between 9:00 AM and 6:00 PM and must register at the gate.",
+          "Observe quiet hours from 10:00 PM to 6:00 AM. Loud music and disturbances are prohibited.",
+          "Keep rooms, corridors, and shared washrooms clean. High-wattage heaters/cookers are not allowed.",
+          "No smoking, alcohol, illegal substances, or unauthorized overnight guests in the compound."
+        ]
+      };
+    }
+
+    let state = loadState();
+    let session = null;
+    let tab = "dash";
+    let loginMode = "tenant";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const fresh = defaultState();
+      saveState(fresh);
+      return fresh;
+    }
+
+    function saveState(next = state) {
+      state = next;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function fmt(n) {
+      return "KES " + Number(n || 0).toLocaleString("en-KE");
+    }
+
+    function roomStatus(r) {
+      if (!r.tenant) return { label: "Vacant", cls: "due" };
+      if (r.paid >= MONTHLY_RENT) return { label: "Paid", cls: "paid" };
+      if (r.paid > 0) return { label: "Partial", cls: "part" };
+      return { label: "Unpaid", cls: "late" };
+    }
+
+    // ==========================================
+    // LOGIN & ROLE ROUTING
+    // ==========================================
+    function setLoginMode(mode) {
+      loginMode = mode;
+      render();
+    }
+
+    function loginTenant() {
+      const roomNum = parseInt(document.getElementById("lRoom").value, 10);
+      const name = document.getElementById("lName").value.trim();
+      const phone = document.getElementById("lPhone").value.trim();
+
+      if (!roomNum || !name || !phone) {
+        toast("Please enter Room Number, Name, and Phone.");
+        return;
+      }
+
+      const r = state.rooms.find(x => x.room === roomNum);
+      if (!r) return;
+
+      if (!r.tenant) {
+        r.tenant = name;
+        r.phone = phone;
+        saveState();
+        toast(`Registered to Room ${roomNum}!`);
+      } else {
+        const samePhone = r.phone.replace(/\D/g, "").slice(-9) === phone.replace(/\D/g, "").slice(-9);
+        if (!samePhone) {
+          toast(`Room ${roomNum} is already linked to another phone number.`);
+          return;
+        }
+        r.tenant = name;
+        saveState();
+      }
+
+      session = { role: "tenant", room: roomNum };
+      tab = "dash";
+      render();
+    }
+
+    function loginAdmin() {
+      const staffRole = document.getElementById("lStaffRole").value;
+      const pin = document.getElementById("lPin").value.trim();
+      if (pin !== ADMIN_PIN) {
+        toast("Incorrect PIN (Default: 1234)");
+        return;
+      }
+      session = { role: "admin", staffRole };
+      tab = "dash";
+      render();
+    }
+
+    function logout() {
+      session = null;
+      render();
+    }
+
+    function go(nextTab) {
+      tab = nextTab;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function render() {
+      const view = document.getElementById("view");
+      const nav = document.getElementById("nav");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const subtitle = document.getElementById("subtitle");
+
+      if (!session) {
+        nav.style.display = "none";
+        logoutBtn.style.display = "none";
+        subtitle.textContent = "8 Rooms • KES 5,000/mo • Resident & Staff Login";
+        view.innerHTML = renderLogin();
+        return;
+      }
+
+      nav.style.display = "flex";
+      logoutBtn.style.display = "inline-flex";
+
+      if (session.role === "tenant") {
+        const r = state.rooms.find(x => x.room === session.room);
+        subtitle.textContent = `Room ${r.room} • ${r.tenant}`;
+        nav.innerHTML = `
+          <button class="${tab === 'dash' ? 'on' : ''}" onclick="go('dash')"><i>📊</i>My Stats</button>
+          <button class="${tab === 'raise' ? 'on' : ''}" onclick="go('raise')"><i>🛠️</i>Requests</button>
+          <button class="${tab === 'rules' ? 'on' : ''}" onclick="go('rules')"><i>📋</i>Rules</button>
+        `;
+        if (tab === "dash") view.innerHTML = renderTenantDash(r);
+        if (tab === "raise") view.innerHTML = renderTenantRaise(r);
+        if (tab === "rules") view.innerHTML = renderRules();
+      } else {
+        subtitle.textContent = `${session.staffRole} Portal • ${state.month}`;
+        const openCount = state.tickets.filter(t => t.status === "Pending").length;
+        nav.innerHTML = `
+          <button class="${tab === 'dash' ? 'on' : ''}" onclick="go('dash')"><i>📈</i>Stats</button>
+          <button class="${tab === 'houses' ? 'on' : ''}" onclick="go('houses')"><i>🏠</i>8 Rooms</button>
+          <button class="${tab === 'inbox' ? 'on' : ''}" onclick="go('inbox')"><i>📩</i>Inbox ${openCount ? '(' + openCount + ')' : ''}</button>
+          <button class="${tab === 'whatsapp' ? 'on' : ''}" onclick="go('whatsapp')"><i>💬</i>WhatsApp</button>
+        `;
+        if (tab === "dash") view.innerHTML = renderAdminStats();
+        if (tab === "houses") view.innerHTML = renderAdminRooms();
+        if (tab === "inbox") view.innerHTML = renderAdminInbox();
+        if (tab === "whatsapp") view.innerHTML = renderAdminWhatsApp();
+      }
+    }
+
+    // ==========================================
+    // LOGIN VIEW
+    // ==========================================
+    function renderLogin() {
+      const roomOpts = state.rooms.map(r =>
+        `<option value="${r.room}">Room ${r.room} ${r.tenant ? '(' + r.tenant + ')' : '(Vacant)'}</option>`
+      ).join("");
+
+      return `
+        <div class="v">
+          <div class="card">
+            <h2 style="margin-bottom:4px">Welcome to ${HOSTEL_NAME}</h2>
+            <p class="sm mut" style="margin:0 0 14px">Log in using your Room Number, Name &amp; Phone, or sign in as Manager / Caretaker.</p>
+
+            <div class="tabs">
+              <button class="btn ${loginMode === 'tenant' ? 'on' : ''}" onclick="setLoginMode('tenant')">🛏️ Resident Login</button>
+              <button class="btn ${loginMode === 'admin' ? 'on' : ''}" onclick="setLoginMode('admin')">🛡️ Manager / Caretaker</button>
+            </div>
+
+            ${loginMode === "tenant" ? `
+              <label>Room Number (1 – 8)</label>
+              <select id="lRoom">${roomOpts}</select>
+
+              <label>Full Name</label>
+              <input id="lName" placeholder="e.g. Kevin Mutua">
+
+              <label>Phone Number</label>
+              <input id="lPhone" type="tel" placeholder="e.g. 0712345678">
+
+              <button class="btn p full" onclick="loginTenant()">Access Room Portal →</button>
+            ` : `
+              <label>Staff Role</label>
+              <select id="lStaffRole">
+                <option value="Manager">Hostel Manager</option>
+                <option value="Caretaker">Hostel Caretaker</option>
+              </select>
+
+              <label>Admin PIN</label>
+              <input id="lPin" type="password" inputmode="numeric" placeholder="Enter PIN (Default: 1234)">
+
+              <button class="btn p full" onclick="loginAdmin()">Open Management Portal →</button>
+            `}
+          </div>
+
+          <div class="card">
+            <div class="row sp">
+              <div>
+                <div style="font-weight:700">Monthly Room Rate</div>
+                <div class="sm mut">8 Private Rooms • Wi-Fi &amp; Water Included</div>
+              </div>
+              <div class="big" style="font-size:24px">${fmt(MONTHLY_RENT)}<small>/mo</small></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // TENANT PORTAL
+    // ==========================================
+    function renderTenantDash(r) {
+      const bal = Math.max(0, MONTHLY_RENT - r.paid);
+      const pct = Math.min(100, Math.round((r.paid / MONTHLY_RENT) * 100));
+      const circ = 2 * Math.PI * 58;
+      const offset = circ - (pct / 100) * circ;
+      const st = roomStatus(r);
+      const myTickets = state.tickets.filter(t => t.room === r.room);
+
+      return `
+        <div class="v">
+          <div class="card">
+            <div class="row sp" style="margin-bottom:8px">
+              <div>
+                <span class="pill ${st.cls}">${st.label}</span>
+                <h2 style="margin-top:6px">Room ${r.room} — ${r.tenant}</h2>
+                <div class="sm mut">📞 ${r.phone} • Period: ${state.month}</div>
+              </div>
+            </div>
+
+            <div class="ringw">
+              <svg width="150" height="150">
+                <circle cx="75" cy="75" r="58" stroke="var(--line)" stroke-width="12" fill="none"/>
+                <circle cx="75" cy="75" r="58" stroke="var(--a)" stroke-width="12" fill="none"
+                  stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round"/>
+              </svg>
+              <div class="c">
+                <div class="big" style="font-size:26px">${pct}%</div>
+                <div class="sm mut">Paid</div>
+              </div>
+            </div>
+
+            <div class="grid g2" style="margin-top:10px">
+              <div class="cm">
+                <div class="sm mut">Rent Paid</div>
+                <div style="font-weight:800;font-size:18px;color:var(--ok)">${fmt(r.paid)}</div>
+              </div>
+              <div class="cm ext">
+                <div class="sm mut">Balance Due</div>
+                <div style="font-weight:800;font-size:18px;color:${bal > 0 ? 'var(--r)' : 'var(--ok)'}">${fmt(bal)}</div>
+              </div>
+            </div>
+
+            ${r.extensionDays > 0 ? `
+              <div class="cm ext" style="margin-top:10px">
+                <b>⏳ Approved Grace Period:</b> +${r.extensionDays} extra days granted for due rent.
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:4px">Resident Actions</h3>
+            <p class="sm mut" style="margin:0 0 12px">Request extra days on due rent or report an issue. Only the Manager &amp; Caretaker can see your messages.</p>
+            <div class="grid g2">
+              <button class="btn b" onclick="openExtensionModal()">⏳ Request Extra Rent Days</button>
+              <button class="btn p" onclick="go('raise')">🛠️ Raise Private Complaint</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row sp" style="margin-bottom:8px">
+              <h3>My Private Requests (${myTickets.length})</h3>
+              <span class="sm mut">Admin-only</span>
+            </div>
+            ${myTickets.length === 0 ? `<p class="sm mut">No complaints or extension requests submitted yet.</p>` :
+              myTickets.map(t => `
+                <div class="cm ${t.type === 'Rent Extension' ? 'ext' : ''}">
+                  <div class="row sp">
+                    <b>${t.type}: ${t.subject}</b>
+                    <span class="pill ${t.status === 'Resolved' || t.status === 'Approved' ? 'paid' : 'part'}">${t.status}</span>
+                  </div>
+                  <div class="sm mut" style="margin-top:3px">${t.details}</div>
+                  <div class="sm mut" style="font-size:11px;margin-top:4px">Date: ${t.createdAt}</div>
+                </div>
+              `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTenantRaise(r) {
+      return `
+        <div class="v">
+          <div class="card">
+            <h3 style="margin-bottom:4px">Raise a Private Complaint or Request</h3>
+            <p class="sm mut" style="margin:0 0 14px">Confidential to Room ${r.room}. Only the Manager and Caretaker can view this.</p>
+
+            <label>Category</label>
+            <select id="tType">
+              <option value="Maintenance / Repair">Maintenance / Repair (Plumbing, Lights, Lock)</option>
+              <option value="Wi-Fi / Utilities">Wi-Fi / Water / Power Issue</option>
+              <option value="Noise / Security">Noise / Security Concern</option>
+              <option value="General Inquiry">General Request to Management</option>
+            </select>
+
+            <label>Subject</label>
+            <input id="tSubject" placeholder="e.g. Bathroom tap leaking">
+
+            <label>Details</label>
+            <textarea id="tDetails" rows="4" placeholder="Describe the issue or request clearly..."></textarea>
+
+            <div class="row">
+              <button class="btn p" style="flex:1" onclick="submitTicket(false)">Submit Privately</button>
+              <button class="btn wa" onclick="submitTicket(true)">Submit &amp; WhatsApp Caretaker</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openExtensionModal() {
+      const r = state.rooms.find(x => x.room === session.room);
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="modal" onclick="if(event.target===this)closeModal()">
+          <div class="card v">
+            <div class="row sp" style="margin-bottom:8px">
+              <h3>⏳ Request Additional Rent Days</h3>
+              <button class="btn s" onclick="closeModal()">✕</button>
+            </div>
+            <p class="sm mut">Room ${r.room} (${r.tenant}) — Current Balance: <b>${fmt(Math.max(0, MONTHLY_RENT - r.paid))}</b></p>
+
+            <label>Additional Days Needed</label>
+            <select id="extDays">
+              <option value="3">3 Extra Days (Pay by 8th)</option>
+              <option value="5" selected>5 Extra Days (Pay by 10th)</option>
+              <option value="7">7 Extra Days (Pay by 12th)</option>
+              <option value="10">10 Extra Days (Pay by 15th)</option>
+            </select>
+
+            <label>Reason / Expected Payment Date</label>
+            <textarea id="extReason" rows="3" placeholder="e.g. Waiting for HELB / allowance, will clear full balance on the 10th."></textarea>
+
+            <button class="btn wa full" onclick="sendAutoExtension()">Send Automatic Extension Request</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendAutoExtension() {
+      const r = state.rooms.find(x => x.room === session.room);
+      const days = parseInt(document.getElementById("extDays").value, 10);
+      const reason = document.getElementById("extReason").value.trim() || "Requesting additional days to clear due rent.";
+      const bal = Math.max(0, MONTHLY_RENT - r.paid);
+
+      state.tickets.unshift({
+        id: "T-" + Math.floor(100 + Math.random() * 900),
+        room: r.room,
+        tenant: r.tenant,
+        phone: r.phone,
+        type: "Rent Extension",
+        subject: `Requesting +${days} extra days`,
+        details: reason,
+        daysRequested: days,
+        status: "Pending",
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      closeModal();
+
+      const msg = [
+        `*RENT EXTENSION REQUEST — ${HOSTEL_NAME}*`,
+        `• *Room:* Room ${r.room}`,
+        `• *Resident:* ${r.tenant} (${r.phone})`,
+        `• *Balance Due:* ${fmt(bal)}`,
+        `• *Extra Days Requested:* ${days} days`,
+        `• *Reason:* ${reason}`,
+        `_Sent automatically via ${HOSTEL_NAME} Portal_`
+      ].join("\n");
+
+      toast("Request logged! Opening WhatsApp...");
+      render();
+      window.open(`https://wa.me/${MANAGER_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function submitTicket(alsoWhatsApp) {
+      const r = state.rooms.find(x => x.room === session.room);
+      const type = document.getElementById("tType").value;
+      const subject = document.getElementById("tSubject").value.trim();
+      const details = document.getElementById("tDetails").value.trim();
+
+      if (!subject || !details) {
+        toast("Please enter both subject and details.");
+        return;
+      }
+
+      state.tickets.unshift({
+        id: "T-" + Math.floor(100 + Math.random() * 900),
+        room: r.room,
+        tenant: r.tenant,
+        phone: r.phone,
+        type,
+        subject,
+        details,
+        status: "Pending",
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+
+      if (alsoWhatsApp) {
+        const msg = `*HOSTEL ISSUE — Room ${r.room} (${r.tenant})*\n*Category:* ${type}\n*Issue:* ${subject}\n*Details:* ${details}`;
+        window.open(`https://wa.me/${CARETAKER_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+      }
+
+      toast("Submitted privately to Manager & Caretaker.");
+      go("dash");
+    }
+
+    function renderRules() {
+      return `
+        <div class="v">
+          <div class="card">
+            <h3 style="margin-bottom:4px">Hostel Rules &amp; Policies</h3>
+            <p class="sm mut" style="margin:0 0 12px">${HOSTEL_NAME} guidelines.</p>
+            ${state.rules.map((rule, i) => `
+              <div class="cm">
+                <b>${i + 1}.</b> ${rule}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // ADMIN / MANAGER & CARETAKER PORTAL
+    // ==========================================
+    function renderAdminStats() {
+      const occupied = state.rooms.filter(r => r.tenant).length;
+      const expectedOccupied = occupied * MONTHLY_RENT;
+      const maxCapacity = TOTAL_ROOMS * MONTHLY_RENT;
+      const collected = state.rooms.reduce((sum, r) => sum + Number(r.paid || 0), 0);
+      const pending = Math.max(0, expectedOccupied - collected);
+      const pct = expectedOccupied > 0 ? Math.round((collected / expectedOccupied) * 100) : 0;
+      const deg = Math.round((pct / 100) * 360);
+
+      return `
+        <div class="v">
+          <div class="card">
+            <div class="row sp" style="margin-bottom:10px">
+              <div>
+                <h3>Financial Earnings &amp; Stats</h3>
+                <div class="sm mut">${state.month} • ${occupied}/${TOTAL_ROOMS} Rooms Occupied</div>
+              </div>
+              <button class="btn p s" onclick="exportExcel()">📥 Export Excel</button>
+            </div>
+
+            <div class="grid g2" style="align-items:center">
+              <div>
+                <div class="sm mut">Total Rent Collected</div>
+                <div class="big">${fmt(collected)}</div>
+                <div class="sm mut" style="margin-top:4px">Occupied Target: <b>${fmt(expectedOccupied)}</b></div>
+                <div class="sm mut">Full House (8 Rooms): <b>${fmt(maxCapacity)}</b></div>
+                <div class="sm" style="color:var(--r);margin-top:4px">Pending Balance: <b>${fmt(pending)}</b></div>
+              </div>
+              <div>
+                <div class="donut" style="background:conic-gradient(var(--a) ${deg}deg, var(--line) 0deg)">
+                  <b>${pct}%</b>
+                </div>
+                <div class="sm mut" style="text-align:center;margin-top:6px">Collection Rate</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row sp" style="margin-bottom:10px">
+              <h3>Progress Per House (Rooms 1–8)</h3>
+              <button class="btn s" onclick="go('houses')">Edit Ledger →</button>
+            </div>
+            ${state.rooms.map(r => {
+              const p = Math.min(100, Math.round((r.paid / MONTHLY_RENT) * 100));
+              const st = roomStatus(r);
+              return `
+                <div style="margin-bottom:12px">
+                  <div class="row sp sm">
+                    <span><b>Room ${r.room}</b> ${r.tenant ? '• ' + r.tenant : '<span class="mut">(Vacant)</span>'}</span>
+                    <span><b>${fmt(r.paid)}</b> / 5,000 <span class="pill ${st.cls}">${st.label}</span></span>
+                  </div>
+                  <div class="prog-track">
+                    <div class="prog-fill" style="width:${p}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="card">
+            <div class="row sp">
+              <div>
+                <div style="font-weight:700">Automatic Monthly Rent Group Message</div>
+                <div class="sm mut">Send automated rent notice to the Hostel WhatsApp Group</div>
+              </div>
+              <button class="btn wa" onclick="sendAutoGroupRentNotice()">💬 Send to Group</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminRooms() {
+      return `
+        <div class="v">
+          <div class="card">
+            <div class="row sp" style="margin-bottom:10px">
+              <div>
+                <h3>8-Room Directory &amp; Payments</h3>
+                <div class="sm mut">Update tenant info or record monthly KES 5,000 payments.</div>
+              </div>
+              <button class="btn r s" onclick="resetNewMonth()">🔄 New Month</button>
+            </div>
+
+            <div class="wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Room</th>
+                    <th>Resident &amp; Phone</th>
+                    <th>Paid</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.rooms.map(r => {
+                    const st = roomStatus(r);
+                    return `
+                      <tr>
+                        <td><b>Rm ${r.room}</b></td>
+                        <td>
+                          <div><b>${r.tenant || "— Vacant —"}</b></div>
+                          <div class="sm mut">${r.phone || ""}</div>
+                        </td>
+                        <td><b>${fmt(r.paid)}</b></td>
+                        <td><span class="pill ${st.cls}">${st.label}</span></td>
+                        <td><button class="btn s p" onclick="openEditRoom(${r.room})">Edit</button></td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openEditRoom(roomNum) {
+      const r = state.rooms.find(x => x.room === roomNum);
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="modal" onclick="if(event.target===this)closeModal()">
+          <div class="card v">
+            <div class="row sp" style="margin-bottom:8px">
+              <h3>Manage Room ${r.room}</h3>
+              <button class="btn s" onclick="closeModal()">✕</button>
+            </div>
+
+            <label>Resident Full Name (leave empty if vacant)</label>
+            <input id="eTenant" value="${r.tenant}">
+
+            <label>Phone Number</label>
+            <input id="ePhone" value="${r.phone}">
+
+            <label>Rent Paid This Month (KES 5,000 rate)</label>
+            <input id="ePaid" type="number" value="${r.paid}">
+
+            <label>Approved Extension Days</label>
+            <input id="eExt" type="number" value="${r.extensionDays || 0}">
+
+            <div class="row" style="margin-top:6px">
+              <button class="btn p" style="flex:1" onclick="saveRoom(${r.room})">Save Changes</button>
+              <button class="btn s" onclick="document.getElementById('ePaid').value=5000">Full 5,000</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveRoom(roomNum) {
+      const r = state.rooms.find(x => x.room === roomNum);
+      r.tenant = document.getElementById("eTenant").value.trim();
+      r.phone = document.getElementById("ePhone").value.trim();
+      r.paid = Math.max(0, Number(document.getElementById("ePaid").value) || 0);
+      r.extensionDays = Math.max(0, Number(document.getElementById("eExt").value) || 0);
+      r.lastUpdated = new Date().toISOString().slice(0, 10);
+      if (!r.tenant) {
+        r.phone = "";
+        r.paid = 0;
+        r.extensionDays = 0;
+      }
+      saveState();
+      closeModal();
+      toast(`Room ${roomNum} updated.`);
+      render();
+    }
+
+    function resetNewMonth() {
+      const nextMonth = prompt("Enter new billing month & year:", new Date().toLocaleString("en-KE", { month: "long", year: "numeric" }));
+      if (!nextMonth) return;
+      state.month = nextMonth;
+      state.rooms.forEach(r => {
+        r.paid = 0;
+        r.extensionDays = 0;
+      });
+      saveState();
+      toast(`Billing reset for ${nextMonth}`);
+      render();
+    }
+
+    function renderAdminInbox() {
+      return `
+        <div class="v">
+          <div class="card">
+            <h3 style="margin-bottom:4px">Private Complaints &amp; Extension Requests</h3>
+            <p class="sm mut" style="margin:0 0 12px">Visible only to Manager &amp; Caretaker.</p>
+
+            ${state.tickets.length === 0 ? `<p class="sm mut">No complaints or requests yet.</p>` :
+              state.tickets.map(t => `
+                <div class="cm ${t.type === 'Rent Extension' ? 'ext' : ''}">
+                  <div class="row sp">
+                    <div>
+                      <span class="pill ${t.type === 'Rent Extension' ? 'part' : 'late'}">${t.type}</span>
+                      <b style="margin-left:6px">Room ${t.room} (${t.tenant})</b>
+                    </div>
+                    <span class="pill ${t.status === 'Pending' ? 'late' : 'paid'}">${t.status}</span>
+                  </div>
+                  <div style="font-weight:700;margin-top:6px">${t.subject}</div>
+                  <div class="sm mut">${t.details}</div>
+                  <div class="row sp" style="margin-top:8px">
+                    <span class="sm mut">📞 ${t.phone} • ${t.createdAt}</span>
+                    <div class="row">
+                      ${t.status === "Pending" ? `
+                        <button class="btn s p" onclick="resolveTicket('${t.id}')">
+                          ${t.type === "Rent Extension" ? "Approve Days" : "Mark Resolved"}
+                        </button>
+                      ` : ""}
+                      <a class="btn s wa" href="https://wa.me/254${t.phone.replace(/\D/g, '').slice(-9)}?text=${encodeURIComponent('Hello ' + t.tenant + ', regarding Room ' + t.room + ' (' + t.subject + '): ')}" target="_blank">Reply WA</a>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function resolveTicket(id) {
+      const t = state.tickets.find(x => x.id === id);
+      if (!t) return;
+      if (t.type === "Rent Extension") {
+        t.status = "Approved";
+        const r = state.rooms.find(x => x.room === t.room);
+        if (r && t.daysRequested) r.extensionDays = t.daysRequested;
+      } else {
+        t.status = "Resolved";
+      }
+      saveState();
+      toast(`Ticket ${t.id} updated.`);
+      render();
+    }
+
+    function renderAdminWhatsApp() {
+      const autoText = buildMonthlyRentMessage();
+      return `
+        <div class="v">
+          <div class="card">
+            <h3 style="margin-bottom:4px">Automatic Monthly Rent Group Message</h3>
+            <p class="sm mut" style="margin:0 0 10px">Auto-generated monthly rent reminder with current room balances for ${state.month}. Tap below to send directly to your Hostel WhatsApp Group.</p>
+            <textarea id="autoWaMsg" rows="8">${autoText}</textarea>
+            <div class="row">
+              <button class="btn wa" style="flex:1" onclick="sendCustomWa('autoWaMsg')">💬 Send to Hostel WhatsApp Group</button>
+              <button class="btn" onclick="copyText('autoWaMsg')">📋 Copy</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:4px">Custom Group Message</h3>
+            <p class="sm mut" style="margin:0 0 10px">Send any notice (water, power, Wi-Fi, inspection) to the hostel group.</p>
+            <textarea id="customWaMsg" rows="3" placeholder="Write message to all 8 rooms..."></textarea>
+            <button class="btn p full" onclick="sendCustomWa('customWaMsg')">Send via WhatsApp</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildMonthlyRentMessage() {
+      const unpaidRooms = state.rooms.filter(r => r.tenant && r.paid < MONTHLY_RENT);
+      const pendingList = unpaidRooms.length
+        ? unpaidRooms.map(r => `• Room ${r.room} (${r.tenant}): Bal ${fmt(MONTHLY_RENT - r.paid)}`).join("\n")
+        : "• All occupied rooms are fully paid! 🎉";
+
+      return [
+        `*📢 ${HOSTEL_NAME.toUpperCase()} — MONTHLY RENT REMINDER (${state.month})*`,
+        ``,
+        `Hello everyone, this is an automatic notice that monthly rent of *${fmt(MONTHLY_RENT)}* is due on or before the *5th*.`,
+        ``,
+        `*Pending Balances:*`,
+        pendingList,
+        ``,
+        `If you need additional days due to rent delays, please submit an *Extension Request* on your Room Portal.`,
+        `— _Manager & Caretaker_`
+      ].join("\n");
+    }
+
+    function sendAutoGroupRentNotice() {
+      const msg = buildMonthlyRentMessage();
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function sendCustomWa(elId) {
+      const text = document.getElementById(elId).value.trim();
+      if (!text) {
+        toast("Please enter a message.");
+        return;
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function copyText(elId) {
+      const el = document.getElementById(elId);
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      toast("Message copied!");
+    }
+
+    // ==========================================
+    // STANDALONE EXCEL (.XLS / XML) DOWNLOADER
+    // ==========================================
+    function escXml(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildXmlSheet(name, headers, rows) {
+      const headerCells = headers.map(h => `<Cell ss:StyleID="hdr"><Data ss:Type="String">${escXml(h)}</Data></Cell>`).join("");
+      const bodyRows = rows.map(row => {
+        const cells = row.map(val => {
+          const isNum = typeof val === "number" && !isNaN(val);
+          return `<Cell><Data ss:Type="${isNum ? "Number" : "String"}">${escXml(val)}</Data></Cell>`;
+        }).join("");
+        return `<Row>${cells}</Row>`;
+      }).join("");
+      return `<Worksheet ss:Name="${escXml(name)}"><Table><Row>${headerCells}</Row>${bodyRows}</Table></Worksheet>`;
+    }
+
+    function exportExcel() {
+      const rentHeaders = ["Room Number", "Resident Name", "Phone Number", "Monthly Rent (KES)", "Amount Paid (KES)", "Balance Due (KES)", "Status", "Extension Days", "Billing Month"];
+      const rentRows = state.rooms.map(r => [
+        `Room ${r.room}`,
+        r.tenant || "Vacant",
+        r.phone || "-",
+        MONTHLY_RENT,
+        Number(r.paid || 0),
+        r.tenant ? Math.max(0, MONTHLY_RENT - Number(r.paid || 0)) : 0,
+        roomStatus(r).label,
+        Number(r.extensionDays || 0),
+        state.month
+      ]);
+
+      const totalPaid = state.rooms.reduce((s, r) => s + Number(r.paid || 0), 0);
+      const totalBal = state.rooms.reduce((s, r) => s + (r.tenant ? Math.max(0, MONTHLY_RENT - Number(r.paid || 0)) : 0), 0);
+      rentRows.push(["TOTAL", "", "", TOTAL_ROOMS * MONTHLY_RENT, totalPaid, totalBal, "", "", state.month]);
+
+      const ticketHeaders = ["Ticket ID", "Room", "Resident", "Phone", "Type", "Subject", "Details", "Status", "Date"];
+      const ticketRows = state.tickets.length
+        ? state.tickets.map(t => [t.id, `Room ${t.room}`, t.tenant, t.phone, t.type, t.subject, t.details, t.status, t.createdAt])
+        : [["-", "-", "-", "-", "-", "No complaints or requests recorded", "-", "-", "-"]];
+
+      const workbookXml = [
+        `<?xml version="1.0"?>`,
+        `<?mso-application progid="Excel.Sheet"?>`,
+        `<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">`,
+        `<Styles><Style ss:ID="hdr"><Font ss:Bold="1"/></Style></Styles>`,
+        buildXmlSheet("Financials & Rooms", rentHeaders, rentRows),
+        buildXmlSheet("Complaints & Requests", ticketHeaders, ticketRows),
+        `</Workbook>`
+      ].join("");
+
+      const blob = new Blob([workbookXml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Chuka_Crest_Hostel_${state.month.replace(/\s+/g, "_")}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast("Excel spreadsheet downloaded!");
+    }
+
+    function closeModal() {
+      document.getElementById("modalRoot").innerHTML = "";
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toastRoot");
+      el.innerHTML = `<div class="toast">${msg}</div>`;
+      setTimeout(() => { el.innerHTML = ""; }, 3000);
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("themeBtn").textContent = isDark ? "🌙" : "☀️";
+    }
+
+    render();
+  </script>
+</body>
+</html>
